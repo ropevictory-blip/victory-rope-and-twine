@@ -1,0 +1,18 @@
+{
+  "format": "custom",
+  "id": "sitemap",
+  "label": "Sitemap",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "file": {
+        "type": "Link",
+        "config": {
+          "label": "Sitemap XML file",
+          "select": "media"
+        }
+      }
+    }
+  }
+}
