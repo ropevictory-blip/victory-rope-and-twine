@@ -25,7 +25,9 @@ const CategoryPage = async ({ params }) => {
     <>
       <CategoryProductsSection
         docs={docs}
-        hasCmsContent={doc.data.slices?.length > 0}
+        hasCmsContent={doc.data.slices?.some(({ primary }) =>
+          primary.details?.some((block) => block.text?.trim())
+        )}
         slice={{
           primary: {
             // subheading: ``,
