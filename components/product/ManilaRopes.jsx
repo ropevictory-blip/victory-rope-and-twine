@@ -4,6 +4,14 @@ const ManilaRopes = () => {
     return (
         <>
             <div className="p-4 row justify-content-center">
+                <Image
+                    src="/assets/manila_rope.png"
+                    alt="Manila rope coils with size, weight and breaking strength table"
+                    width={ 300 }
+                    height={ 288 }
+                    className="d-block mx-auto mb-4 p-0"
+                    style={ { width: "300px", maxWidth: "100%", height: "auto" } }
+                />
                 <section>
                     <h1>Manila Rope – Crafted in India, Trusted Worldwide</h1>
                     <p>

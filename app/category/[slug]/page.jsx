@@ -3,6 +3,8 @@ import Seo from "@/lib/seo/Seo";
 import { notFound } from "next/navigation";
 import { filter } from "@prismicio/client";
 import CategoryProductsSection from "@/components/product/CategoryProductsSection";
+import { SliceZone } from "@prismicio/react";
+import { components } from "@/slices";
 
 const CategoryPage = async ({ params }) => {
   const client = createClient();
@@ -23,6 +25,7 @@ const CategoryPage = async ({ params }) => {
     <>
       <CategoryProductsSection
         docs={docs}
+        hasCmsContent={doc.data.slices?.length > 0}
         slice={{
           primary: {
             // subheading: ``,
@@ -45,6 +48,7 @@ const CategoryPage = async ({ params }) => {
           },
         }}
       />
+      <SliceZone slices={doc.data.slices} components={components} />
     </>
   );
 };

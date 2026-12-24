@@ -8,7 +8,7 @@ import ManillaRope from "./ManilaRopes";
 import SisalRopes from "./SisalRopes";
 
 
-const CategoryProductsSection = async ({ slice: { primary }, docs }) => {
+const CategoryProductsSection = async ({ slice: { primary }, docs, hasCmsContent }) => {
   console.log(docs);
   const pathname = usePathname();
   
@@ -37,18 +37,18 @@ const CategoryProductsSection = async ({ slice: { primary }, docs }) => {
           </div>
         ) }
 
-        {/* Show extra text only for /category/manila-ropes */ }
-        { pathname === "/category/manila-ropes" && (
+        {/* Fallback text for /category/manila-ropes until Prismic slices are published */ }
+        { pathname === "/category/manila-ropes" && !hasCmsContent && (
           <ManillaRope />
         ) }
 
-        { docs?.[0]?.uid === "jute-rope" && (
+        { !hasCmsContent && docs?.[0]?.uid === "jute-rope" && (
           <JuteRope />
         ) }
         {/* { docs?.[0]?.uid === "manila-rope-product" && (
           <ManillaRope />
         ) } */}
-        { docs?.[0]?.uid === "sisal-rope" && (
+        { !hasCmsContent && docs?.[0]?.uid === "sisal-rope" && (
           <SisalRopes />
         ) }
       </div>
